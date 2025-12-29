@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #89f7fe, #66a6ff);
+            text-align: center;
+            margin-top: 120px;
+        }
+
+        .box {
+            background-color: white;
+            display: inline-block;
+            padding: 25px;
+            border-radius: 10px;
+            width: 250px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+
+        p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Login</h2>
+
+        <input type="text" id="name" placeholder="Enter your name">
+        <input type="number" id="age" placeholder="Enter your age">
+
+        <button onclick="checkAge()">Login</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function checkAge() {
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+
+            if (name === "" || age === "") {
+                document.getElementById("message").innerText = "Please fill all fields";
+                return;
+            }
+
+            if (age >= 18) {
+                document.getElementById("message").innerText =
+                    "Welcome " + name + "! Access granted.";
+            } else {
+                document.getElementById("message").innerText =
+                    "Sorry " + name + ", you must be 18 or older.";
+            }
+        }
+    </script>
+
+</body>
+</html>
